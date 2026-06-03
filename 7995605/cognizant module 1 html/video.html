@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Event Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#registration">Register</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#videoInvite">Video Invite</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <hr>
+
+    <!-- Welcome Banner -->
+    <div id="welcomeBanner">
+        <h2 class="highlight">Welcome User!</h2>
+
+        <p>
+            Special Offer:
+            <span style="color:red; font-weight:bold;">
+                50% Discount
+            </span>
+        </p>
+    </div>
+
+    <hr>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h1>Welcome to our Community Events</h1>
+
+        <p>
+            Explore exciting music, dance, comedy, and art events.
+        </p>
+    </section>
+
+    <hr>
+
+    <!-- Events Section -->
+    <section id="events">
+        <h2>Upcoming Events</h2>
+
+        <ul>
+            <li>Music Event</li>
+            <li>Dance Event</li>
+            <li>Stand Up Comedy</li>
+            <li>Art Exhibition</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <!-- IMAGE GALLERY -->
+    <section id="gallery">
+
+        <h2>Event Gallery</h2>
+
+        <table cellpadding="15">
+
+            <tr>
+                <td align="center">
+                    <img src="images/music event.jpg"
+                        alt="Music Event"
+                        title="Music Event"
+                        width="250"
+                        height="180"
+                        class="gallery">
+
+                    <p>Music Event</p>
+                </td>
+
+                <td align="center">
+                    <img src="images/dance event.jpg"
+                        alt="Dance Event"
+                        title="Dance Event"
+                        width="250"
+                        height="180"
+                        class="gallery">
+
+                    <p>Dance Event</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td align="center">
+                    <img src="images/stand up comedy.jpg"
+                        alt="Stand Up Comedy"
+                        title="Stand Up Comedy"
+                        width="250"
+                        height="180"
+                        class="gallery">
+
+                    <p>Stand Up Comedy</p>
+                </td>
+
+                <td align="center">
+                    <img src="images/art exhibition.jpg"
+                        alt="Art Exhibition"
+                        title="Art Exhibition"
+                        width="250"
+                        height="180"
+                        class="gallery">
+
+                    <p>Art Exhibition</p>
+                </td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <hr>
+
+    <!-- EVENT REGISTRATION FORM -->
+    <section id="registration">
+
+        <h2>Register Here</h2>
+
+        <form onsubmit="showMessage(event)">
+
+            <input type="text"
+                id="name"
+                placeholder="Enter Name"
+                required
+                autofocus>
+
+            <br><br>
+
+            <input type="email"
+                id="email"
+                placeholder="Enter Email"
+                required>
+
+            <br><br>
+
+            <input type="date"
+                id="date"
+                required>
+
+            <br><br>
+
+            <select id="eventType" required>
+
+                <option value="">Select Event</option>
+                <option>Music</option>
+                <option>Dance</option>
+                <option>Stand Up Comedy</option>
+                <option>Art Exhibition</option>
+
+            </select>
+
+            <br><br>
+
+            <textarea id="message"
+                placeholder="Enter Your Message"
+                rows="5"
+                cols="30"></textarea>
+
+            <br><br>
+
+            <button type="submit">Submit</button>
+
+        </form>
+
+        <br>
+
+        <output id="result"></output>
+
+    </section>
+
+    <hr>
+
+    <!-- FEEDBACK SECTION -->
+    <section id="feedback">
+
+        <h2>Event Feedback</h2>
+
+        <input type="text"
+            id="phone"
+            placeholder="Enter Phone Number"
+            onblur="validatePhone()">
+
+        <br><br>
+
+        <select onchange="showFee(this.value)">
+
+            <option value="">Select Event</option>
+
+            <option value="500">Music Event - ₹500</option>
+            <option value="300">Dance Event - ₹300</option>
+            <option value="200">Stand Up Comedy - ₹200</option>
+            <option value="400">Art Exhibition - ₹400</option>
+
+        </select>
+
+        <p id="fee"></p>
+
+        <br>
+
+        <textarea id="feedbackText"
+            placeholder="Write Feedback..."
+            onkeyup="countChars()"></textarea>
+
+        <p id="charCount">Characters: 0</p>
+
+        <br>
+
+        <img src="images/music event.jpg"
+            alt="Music Event"
+            width="250"
+            id="eventImg"
+            ondblclick="enlargeImage()">
+
+        <br><br>
+
+        <button onclick="submitFeedback()">Submit Feedback</button>
+
+        <p id="msg"></p>
+
+    </section>
+
+    <hr>
+
+    <!-- TASK 7 : VIDEO INVITE -->
+    <section id="videoInvite">
+
+        <h2>Event Promo Video</h2>
+
+        <video id="promoVideo"
+            width="500"
+            controls
+            oncanplay="videoReady()">
+
+            <source src="videos/event-promo.mp4" type="video/mp4">
+
+            Your browser does not support the video tag.
+
+        </video>
+
+        <p id="videoMsg"></p>
+
+    </section>
+
+    <hr>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Email: communityevents@gmail.com</p>
+
+        <p>Phone: +91 9876543210</p>
+
+    </section>
+
+    <hr>
+
+    <!-- JavaScript -->
+    <script>
+
+        // Registration Form
+        function showMessage(event) {
+
+            event.preventDefault();
+
+            document.getElementById("result").innerHTML =
+                "Registration Submitted Successfully!";
+        }
+
+        // Phone Validation
+        function validatePhone() {
+
+            let phone = document.getElementById("phone").value;
+
+            if (phone.length !== 10 || isNaN(phone)) {
+
+                alert("Please enter a valid 10-digit phone number");
+            }
+        }
+
+        // Show Event Fee
+        function showFee(fee) {
+
+            document.getElementById("fee").innerHTML =
+                "Event Fee: ₹" + fee;
+        }
+
+        // Count Characters
+        function countChars() {
+
+            let text =
+                document.getElementById("feedbackText").value;
+
+            document.getElementById("charCount").innerHTML =
+                "Characters: " + text.length;
+        }
+
+        // Enlarge Image
+        function enlargeImage() {
+
+            let img =
+                document.getElementById("eventImg");
+
+            img.style.width = "400px";
+        }
+
+        // Submit Feedback
+        function submitFeedback() {
+
+            document.getElementById("msg").innerHTML =
+                "Thank you for your feedback!";
+        }
+
+        // Video Ready Event
+        function videoReady() {
+
+            document.getElementById("videoMsg").innerHTML =
+                "Video ready to play!";
+        }
+
+        // Before Unload Event
+        window.onbeforeunload = function () {
+
+            let name =
+                document.getElementById("name").value;
+
+            let email =
+                document.getElementById("email").value;
+
+            if (name !== "" || email !== "") {
+
+                return "You have unsaved changes. Are you sure you want to leave?";
+            }
+        };
+
+    </script>
+
+</body>
+
+</html>

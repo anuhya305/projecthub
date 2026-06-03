@@ -1,0 +1,199 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f6f9;
+    color: #333;
+}
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+nav {
+    background-color: #1e3a8a;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+nav a:hover {
+    color: yellow;
+}
+
+/* =========================
+   WELCOME BANNER
+========================= */
+
+#welcomeBanner {
+    background-color: #cce5ff;
+    padding: 20px;
+    text-align: center;
+}
+
+.highlight {
+    color: #1e3a8a;
+    font-weight: bold;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1, h2 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+/* =========================
+   EVENTS LIST
+========================= */
+
+#events ul {
+    list-style-type: square;
+    width: 200px;
+    margin: auto;
+    padding: 10px;
+}
+
+/* =========================
+   GALLERY TABLE
+========================= */
+
+table {
+    margin: auto;
+    border-collapse: collapse;
+}
+
+table img {
+    border: 3px solid #1e3a8a;
+    border-radius: 10px;
+}
+
+/* =========================
+   REGISTRATION FORM
+========================= */
+
+#registration {
+    background-color: #ffffff;
+    padding: 20px;
+    width: 50%;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #aaa;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background-color: #1e3a8a;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: #3749a6;
+}
+
+/* =========================
+   FEEDBACK SECTION
+========================= */
+
+#feedback {
+    background-color: #fff;
+    padding: 20px;
+    width: 60%;
+    margin: auto;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px #aaa;
+}
+
+#feedback img {
+    transition: 0.3s;
+    border-radius: 10px;
+}
+
+/* =========================
+   VIDEO SECTION
+========================= */
+
+#videoInvite {
+    text-align: center;
+    padding: 20px;
+}
+
+/* =========================
+   LOCATION SECTION
+========================= */
+
+#location {
+    background-color: #e6f2ff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+#contact {
+    background-color: #1e3a8a;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* =========================
+   OUTPUT MESSAGE
+========================= */
+
+output {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: green;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    #registration,
+    #feedback {
+        width: 90%;
+    }
+
+    nav a {
+        display: block;
+        margin: 10px 0;
+    }
+}

@@ -1,0 +1,21 @@
+The given statement uses the switch cases here :
+
+A switch statement is a control flow structure used in programming to execute one block of code among many options. Think of it as a cleaner, more organized alternative to a long chain of if-else if-else statements when you are comparing a single variable against multiple specific values.
+
+USAGE OF SWITCH CASE:
+1)You should reach for a switch statement
+
+2)You are checking a single variable against a list of concrete, discrete values (like integers, characters, or enums).
+
+3)You want to avoid "if-else hell"—chained if-else blocks that stretch down the page and become hard to read.
+
+4)You need multi-way branching based on fixed choices (e.g., menu selections, days of the week, keyboard inputs, or game states).
+
+The 3 Golden Rules of Switch
+
+
+1)The switch expression: This is the variable or value you are testing.
+
+2)The break statement: This is crucial. Once a match is found, the code runs until it hits a break. If you forget the break, the code will "fall through" and execute the next cases anyway, even if they don't match!
+
+3)The default case: This acts like the final else. If none of the cases match, the default block runs. It's optional but highly recommended for handling unexpected inputs.

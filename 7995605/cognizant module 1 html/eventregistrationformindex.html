@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Community Event Portal</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#registration">Register</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+
+    </nav>
+
+    <hr>
+
+    <!-- Welcome Banner -->
+    <div id="welcomeBanner">
+
+        <h2 class="highlight">Welcome User!</h2>
+
+        <p>
+            Special Offer:
+            <span style="color:red; font-weight:bold;">
+                50% Discount
+            </span>
+        </p>
+
+    </div>
+
+    <hr>
+
+    <!-- Home Section -->
+    <section id="home">
+
+        <h1>Welcome to our Community Events</h1>
+
+        <p>
+            Explore exciting music, dance, comedy, and art events.
+        </p>
+
+    </section>
+
+    <hr>
+
+    <!-- Events Section -->
+    <section id="events">
+
+        <h2>Upcoming Events</h2>
+
+        <ul>
+            <li>Music Event</li>
+            <li>Dance Event</li>
+            <li>Stand Up Comedy</li>
+            <li>Art Exhibition</li>
+        </ul>
+
+    </section>
+
+    <hr>
+
+    <!-- TASK 4 : IMAGE GALLERY -->
+    <section id="gallery">
+
+        <h2>Event Gallery</h2>
+
+        <table cellpadding="15">
+
+            <!-- First Row -->
+            <tr>
+
+                <!-- Music Event -->
+                <td align="center">
+
+                    <img src="images/music event.jpg"
+                         alt="Music Event"
+                         title="Music Event"
+                         width="250"
+                         height="180"
+                         class="gallery">
+
+                    <p>Music Event</p>
+
+                </td>
+
+                <!-- Dance Event -->
+                <td align="center">
+
+                    <img src="images/dance event.jpg"
+                         alt="Dance Event"
+                         title="Dance Event"
+                         width="250"
+                         height="180"
+                         class="gallery">
+
+                    <p>Dance Event</p>
+
+                </td>
+
+            </tr>
+
+            <!-- Second Row -->
+            <tr>
+
+                <!-- Stand Up Comedy -->
+                <td align="center">
+
+                    <img src="images/stand up comedy.jpg"
+                         alt="Stand Up Comedy"
+                         title="Stand Up Comedy"
+                         width="250"
+                         height="180"
+                         class="gallery">
+
+                    <p>Stand Up Comedy</p>
+
+                </td>
+
+                <!-- Art Exhibition -->
+                <td align="center">
+
+                    <img src="images/art exhibition.jpg"
+                         alt="Art Exhibition"
+                         title="Art Exhibition"
+                         width="250"
+                         height="180"
+                         class="gallery">
+
+                    <p>Art Exhibition</p>
+
+                </td>
+
+            </tr>
+
+        </table>
+
+    </section>
+
+    <hr>
+
+    <!-- TASK 5 : EVENT REGISTRATION FORM -->
+    <section id="registration">
+
+        <h2>Register Here</h2>
+
+        <form onsubmit="showMessage(event)">
+
+            <!-- Name -->
+            <input type="text"
+                   id="name"
+                   placeholder="Enter Name"
+                   required
+                   autofocus>
+
+            <br><br>
+
+            <!-- Email -->
+            <input type="email"
+                   id="email"
+                   placeholder="Enter Email"
+                   required>
+
+            <br><br>
+
+            <!-- Date -->
+            <input type="date"
+                   id="date"
+                   required>
+
+            <br><br>
+
+            <!-- Event Type -->
+            <select id="eventType" required>
+
+                <option value="">Select Event</option>
+
+                <option>Music</option>
+                <option>Dance</option>
+                <option>Stand Up Comedy</option>
+                <option>Art Exhibition</option>
+
+            </select>
+
+            <br><br>
+
+            <!-- Message -->
+            <textarea id="message"
+                      placeholder="Enter Your Message"
+                      rows="5"
+                      cols="30"></textarea>
+
+            <br><br>
+
+            <!-- Submit Button -->
+            <button type="submit">Submit</button>
+
+        </form>
+
+        <br>
+
+        <!-- Output Message -->
+        <output id="result"></output>
+
+    </section>
+
+    <hr>
+
+    <!-- Contact Section -->
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Email: communityevents@gmail.com</p>
+
+        <p>Phone: +91 9876543210</p>
+
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+
+        function showMessage(event) {
+
+            event.preventDefault();
+
+            document.getElementById("result").innerHTML =
+                "Registration Submitted Successfully!";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

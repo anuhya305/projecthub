@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Event Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#registration">Register</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#videoInvite">Video Invite</a>
+        <a href="#location">Nearby Events</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <hr>
+
+    <div id="welcomeBanner">
+        <h2 class="highlight">Welcome User!</h2>
+
+        <p>Special Offer:
+            <span style="color:red;font-weight:bold;">50% Discount</span>
+        </p>
+    </div>
+
+    <hr>
+
+    <section id="home">
+        <h1>Welcome to our Community Events</h1>
+        <p>Explore exciting music, dance, comedy, and art events.</p>
+    </section>
+
+    <hr>
+
+    <section id="events">
+        <h2>Upcoming Events</h2>
+        <ul>
+            <li>Music Event</li>
+            <li>Dance Event</li>
+            <li>Stand Up Comedy</li>
+            <li>Art Exhibition</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <section id="gallery">
+
+        <h2>Event Gallery</h2>
+
+        <table cellpadding="15">
+
+            <tr>
+                <td align="center">
+                    <img src="images/music event.jpg" width="250" height="180">
+                    <p>Music Event</p>
+                </td>
+
+                <td align="center">
+                    <img src="images/dance event.jpg" width="250" height="180">
+                    <p>Dance Event</p>
+                </td>
+            </tr>
+
+            <tr>
+                <td align="center">
+                    <img src="images/stand up comedy.jpg" width="250" height="180">
+                    <p>Stand Up Comedy</p>
+                </td>
+
+                <td align="center">
+                    <img src="images/art exhibition.jpg" width="250" height="180">
+                    <p>Art Exhibition</p>
+                </td>
+            </tr>
+
+        </table>
+
+    </section>
+
+    <hr>
+
+    <section id="registration">
+
+        <h2>Register Here</h2>
+
+        <form onsubmit="showMessage(event)">
+
+            <input type="text" id="name" placeholder="Enter Name" required>
+            <br><br>
+
+            <input type="email" id="email" placeholder="Enter Email" required>
+            <br><br>
+
+            <input type="date" id="date" required>
+            <br><br>
+
+            <select id="eventType" onchange="savePreference()" required>
+                <option value="">Select Event</option>
+                <option value="Music">Music</option>
+                <option value="Dance">Dance</option>
+                <option value="Stand Up Comedy">Stand Up Comedy</option>
+                <option value="Art Exhibition">Art Exhibition</option>
+            </select>
+
+            <br><br>
+
+            <textarea id="message"></textarea>
+
+            <br><br>
+
+            <button type="submit">Submit</button>
+            <button type="button" onclick="clearPreferences()">Clear Preferences</button>
+
+        </form>
+
+        <output id="result"></output>
+
+    </section>
+
+    <hr>
+
+    <section id="feedback">
+
+        <h2>Event Feedback</h2>
+
+        <input type="text" id="phone" onblur="validatePhone()">
+
+        <br><br>
+
+        <select onchange="showFee(this.value)">
+            <option value="">Select Event</option>
+            <option value="500">Music Event - ₹500</option>
+            <option value="300">Dance Event - ₹300</option>
+            <option value="200">Stand Up Comedy - ₹200</option>
+            <option value="400">Art Exhibition - ₹400</option>
+        </select>
+
+        <p id="fee"></p>
+
+        <br>
+
+        <textarea id="feedbackText" onkeyup="countChars()"></textarea>
+
+        <p id="charCount">Characters: 0</p>
+
+        <br>
+
+        <img src="images/music event.jpg" id="eventImg" ondblclick="enlargeImage()" width="250">
+
+        <br><br>
+
+        <button onclick="submitFeedback()">Submit Feedback</button>
+
+        <p id="msg"></p>
+
+    </section>
+
+    <hr>
+
+    <section id="videoInvite">
+
+        <h2>Event Promo Video</h2>
+
+        <video id="promoVideo" width="500" controls oncanplay="videoReady()">
+            <source src="videos/event-promo.mp4" type="video/mp4">
+        </video>
+
+        <p id="videoMsg"></p>
+
+    </section>
+
+    <hr>
+
+    <!-- TASK 9: GEOLOCATION -->
+    <section id="location">
+
+        <h2>Find Nearby Events</h2>
+
+        <button onclick="findLocation()">Find Nearby Events</button>
+
+        <p id="locationResult"></p>
+
+    </section>
+
+    <hr>
+
+    <section id="contact">
+
+        <h2>Contact Us</h2>
+        <p>Email: communityevents@gmail.com</p>
+        <p>Phone: +91 9876543210</p>
+
+    </section>
+
+    <hr>
+
+    <script>
+
+        console.log("Page Loaded Successfully"); // DEBUG LOG
+
+        function showMessage(event) {
+            event.preventDefault();
+
+            console.log("Form submitted");
+
+            document.getElementById("result").innerHTML =
+                "Registration Submitted Successfully!";
+        }
+
+        function validatePhone() {
+
+            let phone = document.getElementById("phone").value;
+
+            console.log("Phone entered:", phone);
+
+            if (phone.length !== 10 || isNaN(phone)) {
+                console.error("Invalid phone number");
+                alert("Enter valid 10-digit number");
+            }
+        }
+
+        function showFee(fee) {
+
+            console.log("Selected fee:", fee);
+
+            document.getElementById("fee").innerHTML =
+                "Event Fee: ₹" + fee;
+        }
+
+        function countChars() {
+
+            let text = document.getElementById("feedbackText").value;
+
+            console.log("Typing feedback:", text.length);
+
+            document.getElementById("charCount").innerHTML =
+                "Characters: " + text.length;
+        }
+
+        function enlargeImage() {
+
+            console.log("Image double-clicked");
+
+            document.getElementById("eventImg").style.width = "400px";
+        }
+
+        function submitFeedback() {
+
+            console.log("Feedback submitted");
+
+            document.getElementById("msg").innerHTML =
+                "Thank you for your feedback!";
+        }
+
+        function videoReady() {
+
+            console.log("Video ready to play");
+
+            document.getElementById("videoMsg").innerHTML =
+                "Video ready to play!";
+        }
+
+        function savePreference() {
+
+            let event = document.getElementById("eventType").value;
+
+            console.log("Saving preference:", event);
+
+            localStorage.setItem("preferredEvent", event);
+            sessionStorage.setItem("currentEvent", event);
+        }
+
+        window.onload = function () {
+
+            console.log("Page loaded - checking storage");
+
+            let saved = localStorage.getItem("preferredEvent");
+
+            if (saved) {
+                document.getElementById("eventType").value = saved;
+            }
+        };
+
+        function clearPreferences() {
+
+            console.log("Clearing storage");
+
+            localStorage.clear();
+            sessionStorage.clear();
+
+            document.getElementById("eventType").value = "";
+        }
+
+        window.onbeforeunload = function () {
+
+            let name = document.getElementById("name").value;
+
+            if (name !== "") {
+                return "Unsaved changes!";
+            }
+        };
+
+        // TASK 9: GEOLOCATION
+
+        function findLocation() {
+
+            console.log("Finding location...");
+
+            if (!navigator.geolocation) {
+                console.error("Geolocation not supported");
+
+                document.getElementById("locationResult").innerHTML =
+                    "Geolocation not supported";
+                return;
+            }
+
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+
+                    console.log("Location success:", pos);
+
+                    document.getElementById("locationResult").innerHTML =
+                        "Latitude: " + pos.coords.latitude +
+                        "<br>Longitude: " + pos.coords.longitude;
+                },
+                function (err) {
+
+                    console.error("Geolocation error:", err);
+
+                    document.getElementById("locationResult").innerHTML =
+                        "Error getting location";
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 0
+                }
+            );
+        }
+
+    </script>
+
+</body>
+
+</html>

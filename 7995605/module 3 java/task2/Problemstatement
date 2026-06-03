@@ -1,0 +1,18 @@
+PROBLEM STATEMENT:
+SIMPLE CALUCULATOR 
+
+
+
+OUTPUT:
+Welcome to the caluculator
+Enter the first Number
+3
+Enter the second number
+2
+Choose the operations:
+Addition: Enter 1
+substraction: Enter 2
+multiplication: Enter 3
+division: Enter 4
+1
+Result 5.0

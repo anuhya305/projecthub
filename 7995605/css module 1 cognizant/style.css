@@ -1,0 +1,219 @@
+/* =====================================================
+   1. RESET STYLES (Universal Selector)
+===================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   2. BODY STYLING (Background + Colors)
+===================================================== */
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: rgba(0, 0, 0, 0.85);
+
+  /* Background image with fallback color */
+  background-color: #f4f9ff;
+  background-image: url("https://images.unsplash.com/photo-1520975928316-51f3d0c5b7a3");
+  background-size: cover;
+  background-attachment: fixed;
+
+  padding: 20px;
+
+  /* Optional Flexbox layout (Task 11) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* =====================================================
+   3. HEADER (#mainHeader ID selector)
+===================================================== */
+
+#mainHeader {
+  background: linear-gradient(90deg, #ff512f, #dd2476);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  width: 100%;
+}
+
+/* =====================================================
+   4. EVENT CARDS (.eventCard class selector)
+===================================================== */
+
+.eventCard {
+  background-color: #ffffff;
+  border: 2px solid #007BFF;
+  padding: 20px;
+  margin: 15px;
+  border-radius: 10px;
+
+  /* Box shadow for better UI */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+
+  width: 80%;
+}
+
+.eventCard h2 {
+  color: #007BFF;
+}
+
+/* =====================================================
+   5. TYPOGRAPHY (Google Font + Text styling)
+===================================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap');
+
+.eventCard p {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+/* =====================================================
+   6. LINKS + NAVIGATION STYLING
+===================================================== */
+
+.navMenu {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+  padding: 10px;
+  margin: 10px 0;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+}
+
+/* Link states */
+.navMenu a:link {
+  color: #007BFF;
+  text-decoration: none;
+}
+
+.navMenu a:hover {
+  background: #007BFF;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.navMenu a:active {
+  color: red;
+}
+
+.navMenu a:visited {
+  color: purple;
+}
+
+/* =====================================================
+   7. TABLE STYLING
+===================================================== */
+
+table {
+  width: 80%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+}
+
+th, td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+th {
+  background-color: #007BFF;
+  color: white;
+}
+
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* =====================================================
+   8. BOX MODEL + FORM STYLING
+===================================================== */
+
+input {
+  padding: 10px;
+  margin: 10px;
+  border: 2px solid #007BFF;
+  border-radius: 5px;
+}
+
+input:focus {
+  outline: 3px solid orange;
+}
+
+/* Visibility vs Display */
+.hidden {
+  visibility: hidden;
+}
+
+.none {
+  display: none;
+}
+
+/* =====================================================
+   9. MULTI-COLUMN LAYOUT
+===================================================== */
+
+.news {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 10px;
+
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid gray;
+
+  width: 80%;
+}
+
+/* =====================================================
+   10. RESPONSIVE DESIGN (MEDIA QUERY)
+===================================================== */
+
+@media (max-width: 768px) {
+
+  body {
+    font-size: 14px;
+  }
+
+  .navMenu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .eventCard {
+    width: 95%;
+    margin: 10px;
+  }
+
+  table {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .news {
+    column-count: 1;
+  }
+}
+
+/* =====================================================
+   11. OPTIONAL UI ENHANCEMENTS
+===================================================== */
+
+.eventCard:hover {
+  transform: scale(1.02);
+  transition: 0.3s ease;
+}

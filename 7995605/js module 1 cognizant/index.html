@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Event Portal</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f2f6ff;
+}
+
+header {
+    background: #2d6cdf;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    padding: 20px;
+}
+
+.event-card {
+    background: pink;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.event-card img {
+    width: 30%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+button {
+    padding: 8px 12px;
+    background: #2d6cdf;
+    color: rgb(244, 243, 243);
+    border: none;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #1b4fb5;
+}
+
+input, select {
+    padding: 8px;
+    margin: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Local Community Event Portal</h1>
+</header>
+
+<div class="container">
+
+<!-- Search -->
+<input type="text" id="searchBox" placeholder="Search events...">
+
+<!-- Filter -->
+<select id="categoryFilter">
+    <option value="All">All</option>
+    <option value="Community">Community</option>
+    <option value="Music">Music</option>
+    <option value="Food">Food</option>
+</select>
+
+<!-- Events -->
+<div id="eventList"></div>
+
+<!-- Registration Form -->
+<h3>Register for Event</h3>
+<form id="regForm">
+    <input type="text" name="username" placeholder="Name" required>
+    <input type="email" name="email" placeholder="Email" required>
+
+    <select name="eventSelect" id="eventSelect"></select>
+
+    <button type="submit">Register</button>
+</form>
+
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>
